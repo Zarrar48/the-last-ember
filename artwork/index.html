@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>The Last Ember: the Rive artwork</title>
+<meta name="description" content="The signs, windows, banners, tapestry and animations of the game The Last Ember, playing live in Rive.">
+<meta property="og:title" content="The Last Ember: the Rive artwork"><meta property="og:description" content="Every drawing plays live in Rive."><meta property="og:image" content="https://zarrar48.github.io/the-last-ember/cover.jpg">
+<style>
+@font-face{font-family:Grenze;font-weight:600;src:url(type/Grenze-SemiBold.ttf)}@font-face{font-family:Grenze;font-weight:500;src:url(type/Grenze-Medium.ttf)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#0b1119;color:#e9dcc0;font:500 21px/1.5 Grenze,Georgia,serif}
+main{max-width:1320px;margin:0 auto;padding:0 32px 90px}header{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:56px;align-items:center;padding:64px 0 40px}
+h1{font-size:68px;line-height:1.02;margin:0 0 18px;color:#f6e9cb;font-weight:600}h2{font-size:38px;margin:70px 0 4px;color:#f6e9cb;font-weight:600}p{margin:0 0 16px;max-width:60ch}.q{color:#b9a67f}
+a{color:#eabb78}.go{display:inline-block;margin:10px 14px 0 0;padding:10px 24px;border:1px solid #8a6a3a;color:#f6e9cb;text-decoration:none}.go.main{background:#a9621f;border-color:#a9621f}.go:hover,.go:focus-visible{border-color:#eabb78;outline:0}
+figure{margin:0}canvas{display:block;width:100%;height:auto;background:#0b1119}figcaption{padding-top:8px;color:#cbb994;font-size:18px}img{display:block;width:100%;height:auto;border:1px solid #26303c}
+.grid{display:grid;gap:30px 26px;margin-top:22px}.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.hall{grid-template-columns:1fr .8fr 1fr 2.05fr;align-items:start}.stack{display:grid;gap:26px}.again{cursor:pointer}
+footer{margin-top:80px;padding-top:24px;border-top:1px solid #26303c;color:#b9a67f;font-size:18px}
+@media(max-width:900px){main{padding:0 18px 60px}header{grid-template-columns:1fr;gap:28px;padding-top:36px}h1{font-size:50px}.g3,.g4,.hall{grid-template-columns:repeat(2,1fr)}}
+</style></head><body><main>
+<header><div><h1>The Rive artwork of The Last Ember</h1><p>Every sign, window, banner and carpet in the game is a Rive artboard. Everything that moves here plays live, straight from the Rive file.</p><p class="q">Made with Rive, its CLI and an AI agent, and finished by hand in the Rive Editor.</p><a class="go main" href="https://rive.app/realm/posts/the-last-ember-f922j1">Play the game</a><a class="go" href="../">Guide and map</a></div>
+<figure><img src="editor.webp" width="1920" height="804" alt="The tapestry open in the Rive Editor, with its layers on the left"><figcaption>The tapestry, open in the Rive Editor</figcaption></figure></header>
+<h2>Moments</h2><p class="q">Press one to play it again.</p><div id="intro"></div><div class="grid g4" id="moments"></div>
+<h2>In the great hall</h2><div class="grid hall" id="hall"></div>
+<h2>Eight crests</h2><p class="q">One for every place. Each line draws itself.</p><div class="grid g4" id="crests"></div>
+<h2>Powers and medals</h2><div class="grid g3" id="signs"></div>
+<h2>Small things</h2><div class="grid g3" id="small"></div>
+<footer>The Last Ember, an entry for the Rive Realm Challenge, by Zarrar.</footer></main>
+<script src="https://unpkg.com/@rive-app/webgl2@2.61.0"></script>
+<script>
+const LIST = { // where: [artboard, width, height, timeline, seconds until it plays again (no timeline: a picture of the drawing), caption]
+  intro: [['Intro', 1920, 1080, 'Play', 10, 'The intro, before the menu']],
+  moments: [['Reborn', 640, 640, 'Burst', 6, 'A place comes back'], ['Awaken - Strength', 640, 640, 'Rise', 6, 'Strength'], ['Awaken - Mind', 640, 640, 'Rise', 6, 'Mind'], ['Awaken - Soul', 640, 640, 'Rise', 6, 'Soul']],
+  hall: [['banner', 512, 1280, 0, 0, 'Banner'], ['carpet', 512, 2048, 0, 0, 'Carpet'], ['window', 512, 1280, 0, 0, 'Window'], [['tapestry', 1024, 768, 0, 0, 'The tapestry'], [['rose', 512, 512, 0, 0, 'Rose window'], ['shield', 512, 512, 0, 0, 'Shield'], ['seal', 512, 512, 0, 0, 'Seal'], ['mantle', 512, 512, 0, 0, 'The king\'s mantle']]]],
+  crests: [['Crest 1 - The cold hearths', 'The cold hearths'], ['Crest 2 - The frozen falls', 'The frozen falls'], ['Crest 3 - The broken ship', 'The broken ship'], ['Crest 4 - The singing stones', 'The singing stones'], ['Crest 5 - The beacon', 'The beacon'], ['Crest 6 - The World Tree', 'The World Tree'], ['Crest 7 - Under the ice', 'Under the ice'], ['Crest 8 - The first stone', 'The first stone']].map(([a, c]) => [a, 320, 320, 'Wake', 9, c]),
+  signs: [['Power 1 - Strength', 'Strength', 'Strike'], ['Power 2 - Mind', 'Mind', 'Strike'], ['Power 3 - Soul', 'Soul', 'Strike'], ['Medal 1 - Bronze', 'Bronze', 'Award'], ['Medal 2 - Silver', 'Silver', 'Award'], ['Medal 3 - Gold', 'Gold', 'Award']].map(([a, c, n]) => [a, n === 'Strike' ? 256 : 320, n === 'Strike' ? 256 : 320, n, 7, c]),
+  small: [['emblem', 512, 512, 0, 0, 'The emblem of the game'], ['ring', 512, 512, 0, 0, 'The ring round the map'], ['Feather', 320, 320, 'Found', 6, 'A hidden feather']] }
+const all = [], make = ([board, w, h, line, again, words]) => { const f = document.createElement('figure'), c = document.createElement(line ? 'canvas' : 'img'); c.style.aspectRatio = w + '/' + h; if (line) { c.setAttribute('role', 'img'); c.setAttribute('aria-label', words) } else { c.src = board + '.webp'; c.alt = words; c.loading = 'lazy'; c.style.border = 0 } f.append(c); const t = document.createElement('figcaption'); t.textContent = words; f.append(t); if (line) all.push({ c, board, w, h, line, again }); return f }
+const put = (box, L) => L.forEach((x) => { if (Array.isArray(x[0])) { const s = document.createElement('div'); s.className = 'stack'; s.append(make(x[0])); const g = document.createElement('div'); g.className = 'grid g2'; g.style.marginTop = 0; x[1].forEach((y) => g.append(make(y))); s.append(g); box.append(s) } else box.append(make(x)) })
+for (const k in LIST) put(document.getElementById(k), LIST[k])
+rive.Rive.suppressDeprecationWarnings = ['animations-param', 'animation-names']
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches
+const file = new rive.RiveFile({ src: 'artwork.riv', onLoad: () => { const see = new IntersectionObserver((E) => E.forEach((e) => { const o = all.find((q) => q.c === e.target); o.seen = e.isIntersecting; if (e.isIntersecting && !o.r) start(o); else if (o.r && o.line) e.isIntersecting ? play(o) : o.r.pause() }), { rootMargin: '120px' }); all.forEach((o) => see.observe(o.c)) }, onLoadError: () => { document.querySelector('.q').textContent = 'The drawings could not be loaded. Please reload the page.' } }); file.init()
+function play(o) { if (!o.line) return; clearTimeout(o.t); o.r.stop(); o.r.play(o.line); if (o.again && !still) o.t = setTimeout(() => o.seen && play(o), o.again * 1000) }
+function start(o) { const d = Math.min(2, devicePixelRatio || 1), b = o.c.clientWidth; o.c.width = Math.round(b * d); o.c.height = Math.round(b * d * o.h / o.w); o.r = new rive.Rive({ riveFile: file, canvas: o.c, artboard: o.board, ...(o.line ? { animations: o.line } : {}), autoplay: true, useOffscreenRenderer: true, layout: new rive.Layout({ fit: rive.Fit.Contain }), onLoad: () => { o.ready = true; if (o.line) { play(o); o.c.classList.add('again'); o.c.onclick = () => play(o) } } }) }
+</script></body></html>
